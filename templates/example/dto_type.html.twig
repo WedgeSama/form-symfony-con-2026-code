@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Choices from an API{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Choices from an API: DtoType and its choice loader</h1>
+
+        {{ form(form) }}
+
+        {# After the form: the calls to display the choices are made when the form is rendered. #}
+        <h2>HTTP calls of this request</h2>
+        {% if api.requests %}
+            <ul class="http-calls">
+                {% for call in api.requests %}
+                    <li><code>{{ call }}</code></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">None.</p>
+        {% endif %}
+
+        {% for calls in app.flashes('http_calls') %}
+            <h2>HTTP calls of the last valid submit</h2>
+            <ul class="http-calls">
+                {% for call in calls %}
+                    <li><code>{{ call }}</code></li>
+                {% else %}
+                    <li class="muted">None.</li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

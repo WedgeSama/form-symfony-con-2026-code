@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Type guesser{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Type guesser: DateTimeWindow</h1>
+
+        {% for message in app.flashes('success') %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+
+        {{ form(form) }}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Symfony Form examples{% endblock %}
+
+{# Set "route" to the route name of an example once it exists. #}
+{% set examples = [
+    {title: 'Embedded forms', description: 'A form type inside a form type: an article form that also creates its author (ManyToOne).', route: 'example_embedded_form'},
+    {title: 'Customize existing types', description: 'Type extensions: novalidate on every form, split DateTimeType widgets, and an icon option for the labels.', route: 'example_type_extension'},
+    {title: 'Type guesser', description: 'Choosing the form type of a field from the type of the property.', route: 'example_type_guesser'},
+    {title: 'DataTransformer', description: 'A phone number: a country and a number in the form, one E.164 string in the model.', route: 'example_data_transformer'},
+    {title: 'Dependent fields', description: 'Dependent fields with symfonycasts/dynamic-forms: the products depend on the brand, in a Turbo Frame.', route: 'example_dependent_form'},
+    {title: 'Search form with clean URLs', description: 'A GET form with an empty block prefix: the criteria are plain parameters of the URL.', route: 'example_search_form'},
+    {title: 'Notice, your own help', description: 'A "notice" option like "help", shown after the widget, and the form_notice() Twig function.', route: 'example_notice'},
+
+    {title: 'Multistep forms with FormFlow', description: 'Since 7.4: a multistep form with an AbstractFlowType, one form type per step and a navigator with the buttons.', route: 'example_form_flow'},
+    {title: 'Keep collections as lists', description: 'CollectionType with allow_delete, and the keep_as_list option that keeps the entries as a list.', route: 'example_keep_as_list'},
+    {title: 'Choices from an API', description: 'A ChoiceType whose choices are DTOs loaded from a remote service, with a choice loader and a service locator.', route: 'example_dto_type'},
+    {title: 'Share fields with inherit_data', description: 'A sub-form for the properties of a trait, with the inherit_data option.', route: 'example_inherit_data'},
+    {title: 'Share fields with an embeddable', description: 'The same address sub-form, with an Address embeddable object instead of a trait.', route: 'example_embeddable'},
+    {title: 'Character counter', description: 'A counter under text fields, with a minimum and a maximum: a type extension, nested options and a form theme.', route: 'example_character_counter'},
+
+    {title: 'A form from attributes', description: 'New in 8.2: a form made from a class with #[AsFormType] and #[FormField], without a form type class.', route: 'example_form_attributes'},
+    {title: 'Collections of different types', description: 'New in 8.2: a collection whose entries have different types, chosen by an entry type provider.', route: 'example_polymorphic_collection'},
+] %}
+
+{% block body %}
+    <main>
+        <ol class="examples">
+            {% for example in examples %}
+                <li>
+                    {% if example.route %}
+                        <a href="{{ path(example.route) }}">
+                            <strong>{{ example.title }}</strong>
+                            {# <span>{{ example.description }}</span> #}
+                        </a>
+                    {% else %}
+                        <div class="soon">
+                            <strong>{{ example.title }} <small>coming soon</small></strong>
+                            {# <span>{{ example.description }}</span> #}
+                        </div>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </main>
+{% endblock %}

@@ -1,0 +1,21 @@
+{# Variables: "before" and "after", the HTML dumps of the form data. "after" is null until the form is submitted.
+   After a valid submit and a redirect, the dumps of the submit come from the "form_data" flash message. #}
+{% set flashes = app.flashes('form_data') %}
+{% set saved = flashes ? (flashes|first) : null %}
+{% set before = saved.before ?? before %}
+{% set after = saved.after ?? after %}
+{{ dump_header() }}
+<div class="form-data">
+    <section>
+        <h2>Before submit</h2>
+        {{ before|raw }}
+    </section>
+    <section>
+        <h2>After submit</h2>
+        {% if after is not null %}
+            {{ after|raw }}
+        {% else %}
+            <p class="muted">Not submitted yet.</p>
+        {% endif %}
+    </section>
+</div>

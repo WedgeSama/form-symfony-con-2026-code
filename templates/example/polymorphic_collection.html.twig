@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Collections of different types{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Collections of different types: PolymorphicCollectionType</h1>
+
+        {{ form(form) }}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

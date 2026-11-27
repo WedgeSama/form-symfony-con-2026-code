@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Keep collections as lists{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Keep collections as lists: the keep_as_list option</h1>
+
+        {{ form(form) }}
+
+        {% for result in app.flashes('keys') %}
+            <h2>Keys of the saved data</h2>
+            <table class="keys">
+                <thead>
+                    <tr><th></th><th>Keys</th><th>Is a list?</th><th>json_encode()</th></tr>
+                </thead>
+                <tbody>
+                    {% for name, data in result %}
+                        <tr>
+                            <th scope="row"><code>{{ name }}</code></th>
+                            <td>{{ data.keys|join(', ') }}</td>
+                            <td>{{ data.is_list ? 'yes' : 'no' }}</td>
+                            <td><code>{{ data.json }}</code></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endfor %}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

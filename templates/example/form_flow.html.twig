@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Multistep forms with FormFlow{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Multistep forms with FormFlow</h1>
+
+        {{ include('example/_flow_steps.html.twig') }}
+
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+        {{ form_end(form) }}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

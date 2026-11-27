@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Customize existing types{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Customize existing types: type extensions</h1>
+
+        {{ form(form) }}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

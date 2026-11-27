@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dependent fields{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Dependent fields, with symfonycasts/dynamic-forms</h1>
+
+        {# Only the content of this frame is replaced when a field changes. #}
+        <turbo-frame id="product-order">
+            {#
+            {{ form_start(form) }}
+                {{ form_row(form.brand) }}
+
+                {% if form.product is defined %}
+                    {{ form_row(form.product) }}
+                {% endif %}
+                {% if form.warrantyYears is defined %}
+                    {{ form_row(form.warrantyYears) }}
+                {% endif %}
+
+                {{ form_row(form.save) }}
+            {{ form_end(form) }}
+            #}
+            {{ form_start(form) }}
+                {% set save_btn %}
+                    {{ form_row(form.save) }}
+                {% endset %}
+
+                {{ form_rest(form) }}
+
+                {{ save_btn }}
+            {{ form_end(form) }}
+        </turbo-frame>
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

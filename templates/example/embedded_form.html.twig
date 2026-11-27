@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Embedded form{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Embedded form: an article and its author</h1>
+
+        {% for message in app.flashes('success') %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+
+        {{ form(form) }}
+
+        <h2>Last saved articles</h2>
+        {% if articles %}
+            <ul class="results">
+                {% for article in articles %}
+                    <li>{{ article.title }}, by {{ article.author.name }} ({{ article.author.email }})</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">None.</p>
+        {% endif %}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

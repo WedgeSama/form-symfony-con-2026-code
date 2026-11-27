@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notice, your own help{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Notice, your own help: type extension and Twig function</h1>
+
+        {{ form(form) }}
+
+        <h2>form_notice() on its own</h2>
+        <div class="demo">{{ form_notice(form.name) }}</div>
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Search form with clean URLs{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Search form with clean URLs: GET and an empty block prefix</h1>
+
+        {{ form(form) }}
+
+        <p>URL: <code>{{ app.request.requestUri }}</code></p>
+
+        <h2>{{ results|length }} {{ results|length == 1 ? 'product' : 'products' }}</h2>
+        {% if results %}
+            <ul class="results">
+                {% for product in results %}
+                    <li>{{ product.name }} ({{ product.brand.name }}), {{ product.price|number_format(2) }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

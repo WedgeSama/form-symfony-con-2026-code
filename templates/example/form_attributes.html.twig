@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}A form from attributes{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>A form from attributes</h1>
+
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn">Register</button>
+        {{ form_end(form) }}
+
+        <h2>The fields</h2>
+        <table class="keys">
+            <thead>
+                <tr><th>Field</th><th>Form type</th></tr>
+            </thead>
+            <tbody>
+                {% for name, type in fields %}
+                    <tr><th scope="row"><code>{{ name }}</code></th><td><code>{{ type }}</code></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}

@@ -1,0 +1,8 @@
+{# Variable: "form", a form flow. #}
+<ol class="flow-steps">
+    {% for step in form.vars.visible_steps %}
+        <li{% if step.is_current_step %} aria-current="step"{% endif %}>
+            {{ step.position }}. {{ step.name|capitalize }}
+        </li>
+    {% endfor %}
+</ol>

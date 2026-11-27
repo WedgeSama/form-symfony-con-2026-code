@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Share fields with an embeddable{% endblock %}
+
+{% block body %}
+    <main>
+        <p><a href="{{ path('index') }}">&larr; All examples</a></p>
+        <h1>Share fields with an embeddable: an address object</h1>
+
+        {{ form(form) }}
+
+        {{ include('example/_form_data.html.twig') }}
+    </main>
+{% endblock %}
